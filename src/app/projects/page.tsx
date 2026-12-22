@@ -3,62 +3,13 @@ import SubpageHero from "@/components/ui/SubpageHero";
 import FeaturedProjects from "@/components/sections/FeaturedProjects";
 import Stats from "@/components/sections/Stats";
 import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import { projects } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Commercial Projects Portfolio | ETS Ltd",
   description: "Explore our portfolio of commercial and industrial electrical engineering projects, from office fit-outs to logistics infrastructure.",
 };
-
-const caseStudies = [
-  {
-    title: "Global Tech Headquarters",
-    location: "Central London",
-    type: "Complete Commercial Fit-out",
-    value: "£2.4M",
-    duration: "14 Months",
-    image: "https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2070&auto=format&fit=crop"
-  },
-  {
-    title: "National Logistics Hub",
-    location: "Manchester Gateway",
-    type: "Industrial Infrastructure",
-    value: "£1.8M",
-    duration: "9 Months",
-    image: "https://images.unsplash.com/photo-1581094794329-c8112a89af12?q=80&w=2070&auto=format&fit=crop"
-  },
-  {
-    title: "Advanced Research Facility",
-    location: "Cambridge Science Park",
-    type: "Specialist Engineering",
-    value: "£3.1M",
-    duration: "18 Months",
-    image: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?q=80&w=2070&auto=format&fit=crop"
-  },
-  {
-    title: "Metro Retail Center",
-    location: "Birmingham City Centre",
-    type: "Retail Power Systems",
-    value: "£950k",
-    duration: "6 Months",
-    image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=2070&auto=format&fit=crop"
-  },
-  {
-    title: "NHS Healthcare Trust",
-    location: "Leeds",
-    type: "Critical Power & Backup",
-    value: "£1.2M",
-    duration: "11 Months",
-    image: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=2053&auto=format&fit=crop"
-  },
-  {
-    title: "EV Fleet Charging Network",
-    location: "Nationwide Rollout",
-    type: "Infrastructure",
-    value: "£4.5M",
-    duration: "Ongoing",
-    image: "https://images.unsplash.com/photo-1620803593652-19e340a631e8?q=80&w=2069&auto=format&fit=crop"
-  }
-];
 
 export default function ProjectsPage() {
   return (
@@ -87,8 +38,8 @@ export default function ProjectsPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {caseStudies.map((study, idx) => (
-              <div key={idx} className="group bg-white rounded-3xl overflow-hidden border border-navy-900/10 shadow-sm hover:shadow-2xl transition-all duration-500">
+            {projects.map((study) => (
+              <Link key={study.slug} href={`/projects/${study.slug}`} className="group bg-white rounded-3xl overflow-hidden border border-navy-900/10 shadow-sm hover:shadow-2xl transition-all duration-500 flex flex-col">
                 <div className="aspect-[4/3] overflow-hidden relative">
                   <div className="absolute inset-0 bg-navy-900/20 mix-blend-multiply z-10 transition-opacity group-hover:opacity-0" />
                   <img 
@@ -115,7 +66,7 @@ export default function ProjectsPage() {
                     </div>
                   </div>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </div>

@@ -1,71 +1,13 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { 
-  Building2, 
-  Factory, 
-  Wrench, 
-  ClipboardCheck, 
-  Leaf, 
-  Lightbulb, 
-  ShieldAlert, 
-  Network 
-} from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
 import { fadeUp, staggerContainer, viewportOnce } from "@/lib/motion";
-
-const services = [
-  {
-    icon: Building2,
-    title: "Commercial Installations",
-    description: "Complete electrical fit-outs for offices, retail spaces, and corporate environments.",
-    image: "https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=800&auto=format&fit=crop"
-  },
-  {
-    icon: Factory,
-    title: "Industrial Electrical",
-    description: "Heavy-duty power distribution and control systems for factories and warehouses.",
-    image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=800&auto=format&fit=crop"
-  },
-  {
-    icon: Wrench,
-    title: "Maintenance & Support",
-    description: "Planned and reactive maintenance to keep your business operations running smoothly.",
-    image: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?q=80&w=800&auto=format&fit=crop"
-  },
-  {
-    icon: ClipboardCheck,
-    title: "Testing & Commissioning",
-    description: "Full EICR reports, PAT testing, and specialized system commissioning.",
-    image: "https://images.unsplash.com/photo-1581094794329-c8112a89af12?q=80&w=800&auto=format&fit=crop"
-  },
-  {
-    icon: Leaf,
-    title: "Energy Efficiency",
-    description: "EV charging infrastructure and energy-saving lighting solutions for businesses.",
-    image: "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?q=80&w=800&auto=format&fit=crop"
-  },
-  {
-    icon: Lightbulb,
-    title: "Emergency Lighting",
-    description: "Design, installation, and testing of compliant emergency lighting systems.",
-    image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=800&auto=format&fit=crop"
-  },
-  {
-    icon: ShieldAlert,
-    title: "Fire Alarm Systems",
-    description: "Advanced fire detection and alarm systems tailored to commercial safety standards.",
-    image: "https://images.unsplash.com/photo-1541888946425-d81bb19480c5?q=80&w=800&auto=format&fit=crop"
-  },
-  {
-    icon: Network,
-    title: "Data & Infrastructure",
-    description: "Structured cabling, server room fit-outs, and integrated data solutions.",
-    image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=800&auto=format&fit=crop"
-  }
-];
+import { services } from "@/lib/content";
+import { iconMap } from "@/lib/icons";
 
 export default function ServicesGrid() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -150,6 +92,7 @@ export default function ServicesGrid() {
         >
           {services.map((service, index) => {
             const isActive = activeIndex === index;
+            const Icon = iconMap[service.icon];
             return (
               <motion.div
                 key={index}
@@ -165,11 +108,17 @@ export default function ServicesGrid() {
                 }`}
               >
                 {/* Background Image that fades in when active */}
-                <div 
+                <div
                   className={`absolute inset-0 bg-cover bg-center transition-opacity duration-700 ease-in-out ${isActive ? 'opacity-30' : 'opacity-0'}`}
                   style={{ backgroundImage: `url('${service.image}')` }}
                 />
                 <div className={`absolute inset-0 bg-gradient-to-br from-background/95 via-background/80 to-background/50 transition-opacity duration-700 ${isActive ? 'opacity-100' : 'opacity-0'}`} />
+
+                <Link
+                  href={`/services/${service.slug}`}
+                  aria-label={`View ${service.title}`}
+                  className="absolute inset-0 z-20"
+                />
 
                 {/* Power Pulse Animation */}
                 <AnimatePresence>
@@ -189,7 +138,7 @@ export default function ServicesGrid() {
                 <div className={`relative z-10 mb-5 sm:mb-4 w-12 h-12 rounded-2xl flex items-center justify-center transition-all duration-500 shadow-inner ${
                   isActive ? "bg-electric-yellow shadow-lg shadow-electric-yellow/30" : "bg-navy-900/5 group-hover:bg-electric-yellow"
                 }`}>
-                  <service.icon className={`transition-colors duration-500 ${
+                  <Icon className={`transition-colors duration-500 ${
                     isActive ? "text-white" : "text-electric-yellow group-hover:text-white"
                   }`} size={22} />
                 </div>

@@ -4,6 +4,7 @@ import Navbar from "@/components/layout/Navbar";
 import { Footer } from "@/components/sections/Footer";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://ets-ltd.com"),
   title: "ETS Ltd | Premium Commercial Electrical Specialists",
   description: "Electro Technical Systems (ETS) Ltd - Leading commercial and industrial electrical engineering contractors. NICEIC accredited specialists in high-end infrastructure.",
   keywords: ["Commercial Electrician", "Industrial Electrical Contractor", "ETS Ltd", "Electrical Infrastructure", "NICEIC Contractor"],
