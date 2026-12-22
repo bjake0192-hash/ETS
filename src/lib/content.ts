@@ -20,6 +20,7 @@ export interface Service {
   description: string;
   capabilities: string[];
   image: string;
+  gallery?: string[];
   icon: IconKey;
 }
 
@@ -141,6 +142,7 @@ export const services: Service[] = [
       "Energy Audits",
     ],
     image: "/charger1.jpg",
+    gallery: ["/charger1.jpg", "/charger2.jpg", "/charger3.jpg"],
     icon: "Leaf",
   },
   {
