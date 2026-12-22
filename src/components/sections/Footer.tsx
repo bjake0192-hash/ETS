@@ -2,6 +2,7 @@
 
 import { Mail, Phone, MapPin } from "lucide-react";
 import Link from "next/link";
+import EmailOff from "@/components/ui/EmailOff";
 
 const accreditations = [
   { 
@@ -78,12 +79,14 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <a href="mailto:info@ets-ltd.com" className="flex items-center gap-3 text-white/60 hover:text-electric-yellow transition-colors group">
-                  <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-electric-yellow/20 transition-colors">
-                    <Mail size={14} className="text-electric-yellow shrink-0" />
-                  </div>
-                  <span className="break-all">info@ets-ltd.com</span>
-                </a>
+                <EmailOff>
+                  <a href="mailto:info@ets-ltd.com" className="flex items-center gap-3 text-white/60 hover:text-electric-yellow transition-colors group">
+                    <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-electric-yellow/20 transition-colors">
+                      <Mail size={14} className="text-electric-yellow shrink-0" />
+                    </div>
+                    <span className="break-all">info@ets-ltd.com</span>
+                  </a>
+                </EmailOff>
               </li>
             </ul>
           </div>
